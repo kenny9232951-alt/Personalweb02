@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五月花閨蜜520終極考驗 🌸</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans TC', sans-serif; background: #FFF5F8; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 20px; }
+  .quiz-wrap { max-width: 520px; width: 100%; background: #fff; border-radius: 20px; padding: 0 0 2rem; box-shadow: 0 4px 24px rgba(212,83,126,0.10); margin: 0 auto; overflow: hidden; }
+
+  .top-bar { background: linear-gradient(135deg, #f9c6d8 0%, #f7e2ed 100%); padding: 2rem 1.5rem 1.5rem; text-align: center; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.7); color: #993556; font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 99px; margin-bottom: 12px; letter-spacing: 0.05em; }
+  .hero-title { font-size: 26px; font-weight: 700; color: #6b1f3a; line-height: 1.3; margin-bottom: 6px; }
+  .hero-sub { font-size: 13px; color: #993556; }
+
+  .body-pad { padding: 1.5rem; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .section-label { font-size: 13px; color: #888; font-weight: 500; margin-bottom: 12px; text-align: center; }
+  .members { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .member-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px; background: #fff; border: 1.5px solid #f0d4e0; border-radius: 16px; cursor: pointer; transition: all 0.15s; min-width: 82px; }
+  .member-btn:hover { border-color: #D4537E; background: #FFF0F5; }
+  .member-btn.active { border: 2.5px solid #D4537E; background: #FBEAF0; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; }
+  .member-btn .name { font-size: 13px; font-weight: 600; color: #333; }
+
+  .start-btn { display: block; width: 100%; padding: 14px; background: #D4537E; color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: opacity 0.15s; letter-spacing: 0.03em; }
+  .start-btn:hover { opacity: 0.88; }
+  .start-btn:disabled { background: #f0d4e0; color: #b87a94; cursor: not-allowed; }
+
+  .progress-bar-wrap { background: #f9e5ed; height: 6px; margin-bottom: 1.25rem; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #D4537E, #f06fa0); transition: width 0.35s; }
+
+  .q-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 0 1.5rem; }
+  .q-num { font-size: 13px; color: #999; }
+
+  .diff-label { font-size: 12px; padding: 3px 10px; border-radius: 99px; font-weight: 600; }
+  .diff-1 { background: #EAF3DE; color: #2d6611; }
+  .diff-2 { background: #FFF3D4; color: #7a4e00; }
+  .diff-3 { background: #FBEAF0; color: #993556; }
+
+  .question-card { background: #FFF8FB; border: 1px solid #f0d4e0; border-radius: 16px; padding: 1.25rem 1.5rem; margin: 0 1.5rem 1rem; }
+  .question-text { font-size: 16px; font-weight: 600; color: #2c1a22; line-height: 1.65; }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; margin: 0 1.5rem 1rem; }
+  .choice-btn { text-align: left; padding: 12px 16px; background: #fff; border: 1.5px solid #f0d4e0; border-radius: 12px; font-size: 14px; color: #333; cursor: pointer; transition: all 0.15s; line-height: 1.5; font-family: inherit; }
+  .choice-btn:hover:not(:disabled) { border-color: #D4537E; background: #FFF0F5; }
+  .choice-btn.correct { background: #EAF3DE; border-color: #3B6D11; color: #1e4a07; }
+  .choice-btn.wrong { background: #FCEBEB; border-color: #c04040; color: #7a1f1f; }
+  .choice-btn:disabled { cursor: default; }
+
+  .feedback { margin: 0 1.5rem 1rem; padding: 10px 14px; border-radius: 12px; font-size: 13px; display: none; line-height: 1.6; }
+  .feedback.correct { background: #EAF3DE; color: #1e4a07; display: block; border: 1px solid #b5d87a; }
+  .feedback.wrong { background: #FCEBEB; color: #7a1f1f; display: block; border: 1px solid #f0a0a0; }
+
+  .next-btn { display: none; margin: 0 1.5rem; width: calc(100% - 3rem); padding: 12px; background: #fff; border: 1.5px solid #D4537E; border-radius: 12px; font-size: 14px; font-weight: 600; color: #D4537E; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+  .next-btn:hover { background: #FFF0F5; }
+  .next-btn.show { display: block; }
+
+  .result-screen { text-align: center; padding: 1.5rem; }
+  .result-top-badge { display: inline-block; background: #FBEAF0; color: #993556; font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 99px; margin-bottom: 14px; }
+  .score-circle { width: 110px; height: 110px; border-radius: 50%; background: #FFF0F5; border: 3px solid #D4537E; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+  .score-num { font-size: 30px; font-weight: 700; color: #993556; }
+  .score-label { font-size: 11px; color: #D4537E; font-weight: 500; }
+
+  .breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1.5rem; }
+  .bd-item { background: #FFF8FB; border: 1px solid #f0d4e0; border-radius: 12px; padding: 12px; text-align: center; }
+  .bd-num { font-size: 20px; font-weight: 700; }
+  .bd-lbl { font-size: 11px; color: #999; margin-top: 3px; font-weight: 500; }
+
+  .rank-card { background: #FFF8FB; border: 1.5px solid #f0d4e0; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .rank-icon { font-size: 38px; margin-bottom: 8px; }
+  .rank-title { font-size: 20px; font-weight: 700; color: #6b1f3a; margin-bottom: 8px; }
+  .rank-desc { font-size: 14px; color: #666; line-height: 1.6; }
+
+  .retry-btn { padding: 13px 32px; background: #D4537E; color: #fff; border: none; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; font-family: inherit; }
+  .retry-btn:hover { opacity: 0.88; }
+
+  .share-hint { margin-top: 14px; font-size: 12px; color: #bbb; }
+</style>
+</head>
+<body>
+<div class="quiz-wrap">
+
+  <div class="top-bar">
+    <div class="hero-badge">520 快樂 · 五月花閨蜜</div>
+    <div class="hero-title">五月花閨蜜<br>終極考驗 🌸</div>
+    <div class="hero-sub">看看誰才是真正的靈魂姐妹 👀</div>
+  </div>
+
+  <div class="body-pad">
+
+    <div id="screen-select" class="screen active">
+      <p class="section-label" style="margin-top:0.5rem">選擇你是哪位閨蜜</p>
+      <div class="members">
+        <button class="member-btn" onclick="selectMember(this,'文軒')">
+          <div class="avatar" style="background:#E6F1FB;color:#185FA5;">文</div>
+          <span class="name">文軒</span>
+        </button>
+        <button class="member-btn" onclick="selectMember(this,'承恩')">
+          <div class="avatar" style="background:#EEEDFE;color:#534AB7;">恩</div>
+          <span class="name">承恩</span>
+        </button>
+        <button class="member-btn" onclick="selectMember(this,'俊陪')">
+          <div class="avatar" style="background:#E1F5EE;color:#0F6E56;">培</div>
+          <span class="name">俊陪</span>
+        </button>
+        <button class="member-btn" onclick="selectMember(this,'晨凱')">
+          <div class="avatar" style="background:#FFF3D4;color:#854F0B;">凱</div>
+          <span class="name">晨凱</span>
+        </button>
+        <button class="member-btn" onclick="selectMember(this,'宥婕')">
+          <div class="avatar" style="background:#FBEAF0;color:#993556;">婕</div>
+          <span class="name">宥婕</span>
+        </button>
+      </div>
+      <button class="start-btn" id="start-btn" onclick="startQuiz()" disabled>請先選擇你是哪位閨蜜</button>
+    </div>
+
+    <div id="screen-quiz" class="screen" style="padding: 0; margin: 0 -1.5rem;">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+      <div class="q-header">
+        <span class="q-num" id="q-num">第 1 / 12 題</span>
+        <span id="q-stars"></span>
+      </div>
+      <div class="question-card"><p class="question-text" id="question-text"></p></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">下一題 →</button>
+    </div>
+
+    <div id="screen-result" class="screen">
+      <div class="result-screen">
+        <div class="result-top-badge" id="player-name-badge">文軒的成績</div>
+        <div class="score-circle">
+          <span class="score-num" id="final-score">0</span>
+          <span class="score-label">/ 150 分</span>
+        </div>
+        <div class="breakdown" id="breakdown"></div>
+        <div class="rank-card">
+          <div class="rank-icon" id="rank-icon"></div>
+          <div class="rank-title" id="rank-title"></div>
+          <div class="rank-desc" id="rank-desc"></div>
+        </div>
+        <button class="retry-btn" onclick="restart()">再玩一次 ↻</button>
+        <p class="share-hint">截圖傳給其他閨蜜，看誰分數最高！</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    diff: 1,
+    q: "宋承恩在統計學課上被帥學弟搭訕，她為什麼一開始沒有聽到對方叫她？",
+    choices: ["她在滑手機看梗圖", "她戴著耳機在聽歌", "她正在補眠打瞌睡", "她跑去廁所了"],
+    ans: 1,
+    explain: "承恩說她「帶耳機聽歌」，學弟叫了超多次「同學同學」她才轉頭，轉頭那一刻她說她心動了 🎧"
+  },
+  {
+    diff: 1,
+    q: "五月花的跨年花蓮行，晚上有什麼行程？",
+    choices: ["去張震嶽的酒吧聽歌", "去海邊放天燈", "住名宿、烤肉、賭博", "去KTV包場唱通宵"],
+    ans: 2,
+    explain: "俊陪說晚上要去系上包的名宿住、烤肉、還有賭博。承恩說她要帶著1000過去、帶著10000回來 🎲"
+  },
+  {
+    diff: 1,
+    q: "那晚玩完後，承恩搭什麼交通工具回家？最後幾點才到家？",
+    choices: ["搭計程車，凌晨3點", "搭捷運，清晨5點多", "讓宥婕送她，凌晨4點", "搭火車，早上08:19"],
+    ans: 3,
+    explain: "承恩說她在北車等發車，一直說「我還在北車欸」，早上08:19才傳「剛到家喔 哈哈哈哈哈哈哈哈 幹 操」😂"
+  },
+  {
+    diff: 1,
+    q: "承恩考多益幾分？她設定的目標是多少分？",
+    choices: ["590分，目標680", "615分，目標750", "630分，目標700", "580分，目標650"],
+    ans: 1,
+    explain: "承恩12:00準時收到成績，考了615分。她說地板600、目標750，雖然過了地板但聽力有失利 📝"
+  },
+  {
+    diff: 2,
+    q: "那晚去「無心戒酒」，承恩在菜單上點了什麼酒？",
+    choices: ["一杯威士忌加冰", "阿里山小火車", "一缸調酒", "一杯珍珠奶茶"],
+    ans: 1,
+    explain: "承恩說「我要阿里山小火車」！350元，這個名字真的很有特色 🚂"
+  },
+  {
+    diff: 2,
+    q: "去夜店那晚，承恩用了三張飲料券，但最後拿了幾杯？",
+    choices: ["三杯，剛好用完", "兩杯，有一張掉了", "四杯，多拿了一杯", "五杯，全賺到"],
+    ans: 2,
+    explain: "宥婕說「三張拿了四杯」，承恩一直說她換了，宥婕還說「快走快走，大姐太乖了還想問，會被收走」哈哈 😂"
+  },
+  {
+    diff: 2,
+    q: "YBSG的中文翻譯「啞巴司機」是誰發現的？",
+    choices: ["文軒在Google翻譯查到的", "晨凱說她看到這個翻譯", "承恩用軟體翻出來的", "俊陪自己取的外號"],
+    ans: 1,
+    explain: "晨凱說「我剛剛看到YBSG的中文翻譯叫做啞巴司機🫪」，全場笑瘋了哈哈哈"
+  },
+  {
+    diff: 2,
+    q: "夜店那晚承恩和宥婕遇到危險，承恩做了什麼？後來是誰拉住她？",
+    choices: ["承恩逃跑，文軒追上去", "承恩揍了對方，俊陪拉住她說不要生氣", "宥婕先打一拳，承恩跟上", "晨凱出手，承恩在旁加油"],
+    ans: 1,
+    explain: "承恩說宥婕被架拐子，她就揍了對方，俊陪拉著她說不要生氣，承恩大喊三字經然後給了一巴掌 💪"
+  },
+  {
+    diff: 3,
+    q: "宥婕說她跟柏諠「第一次見面那天我真的很醜」，她還說自己做了什麼超尷尬的事？",
+    choices: ["把他的名字叫錯了", "直接睡著了", "有問別人用什麼姿勢", "點錯餐還吃了他的食物"],
+    ans: 2,
+    explain: "宥婕自己說的：「我還有問別人用什麼姿勢」哈哈哈哈哈這真的非常有記憶點 😂"
+  },
+  {
+    diff: 3,
+    q: "承恩確診那天說「我覺得我會死掉」，其他人卻羨慕她有什麼好事？",
+    choices: ["可以去旅行散心", "有人送雞湯來關心", "可以在家休息一週、還可能領補償金", "可以跟她喜歡的人視訊"],
+    ans: 2,
+    explain: "大家說確診可以在家休息一個禮拜「好幸福」，文軒說有勞保可以領，還要承恩「快親我，我們一起二確」哈哈哈 🦠"
+  },
+  {
+    diff: 3,
+    q: "俊陪說她可以幫大家買14件雅詩蘭黛員購，文軒最心動的是哪個牌子？",
+    choices: ["MAC 魅可", "祖馬龍香水", "倩碧保濕霜", "雅詩蘭黛小棕瓶"],
+    ans: 1,
+    explain: "文軒說「有祖馬龍，我就知道!!!」馬上心動，還說「tom ford的香水我還不能駕馭」😂"
+  },
+  {
+    diff: 3,
+    q: "五月花第一次聊到「孩子」話題，大家對宥婕有什麼集體期待？",
+    choices: ["希望宥婕生個雙胞胎", "希望宥婕生男孩又帥又挖礦", "宥婕的孩子要有5個媽媽，而且要挖5億", "宥婕的孩子每年要請她們吃大餐"],
+    ans: 2,
+    explain: "承恩說「你的孩子會有5個媽媽」，俊陪說「你女兒要挖的是5億」，宥婕說「那我就看不到明年的曙光了嗎」😂"
+  }
+];
+
+let currentPlayer = '', currentQ = 0, score = 0, correct = 0, wrong = 0, answered = false;
+
+function selectMember(el, name) {
+  document.querySelectorAll('.member-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentPlayer = name;
+  const btn = document.getElementById('start-btn');
+  btn.disabled = false;
+  btn.textContent = '開始挑戰 ' + name + ' 的知識！🌸';
+}
+
+function startQuiz() {
+  currentQ = 0; score = 0; correct = 0; wrong = 0;
+  showScreen('screen-quiz');
+  renderQ();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQ() {
+  const q = questions[currentQ];
+  const total = questions.length;
+  document.getElementById('q-num').textContent = '第 ' + (currentQ+1) + ' / ' + total + ' 題';
+  const stars = q.diff === 1 ? '⭐ 入門' : q.diff === 2 ? '⭐⭐ 進階' : '⭐⭐⭐ 刁鑽';
+  document.getElementById('q-stars').innerHTML = '<span class="diff-label diff-' + q.diff + '">' + stars + '</span>';
+  document.getElementById('progress-bar').style.width = Math.round((currentQ / total) * 100) + '%';
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('next-btn').className = 'next-btn';
+  answered = false;
+  const cDiv = document.getElementById('choices');
+  cDiv.innerHTML = '';
+  q.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = c;
+    btn.onclick = () => answer(i);
+    cDiv.appendChild(btn);
+  });
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const pts = q.diff === 1 ? 10 : q.diff === 2 ? 20 : 30;
+  const btns = document.querySelectorAll('.choice-btn');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedback');
+  if (idx === q.ans) {
+    btns[idx].classList.add('correct');
+    score += pts; correct++;
+    fb.className = 'feedback correct';
+    fb.textContent = '✓ 答對了！' + q.explain;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    wrong++;
+    fb.className = 'feedback wrong';
+    fb.textContent = '✗ 答錯了！' + q.explain;
+  }
+  const nBtn = document.getElementById('next-btn');
+  nBtn.className = 'next-btn show';
+  nBtn.textContent = currentQ < questions.length - 1 ? '下一題 →' : '看結果 🌸';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) showResult();
+  else renderQ();
+}
+
+function showResult() {
+  showScreen('screen-result');
+  document.getElementById('player-name-badge').textContent = currentPlayer + ' 的成績';
+  document.getElementById('final-score').textContent = score;
+  document.getElementById('breakdown').innerHTML =
+    '<div class="bd-item"><div class="bd-num" style="color:#27500A">' + correct + '</div><div class="bd-lbl">答對題數</div></div>' +
+    '<div class="bd-item"><div class="bd-num" style="color:#A32D2D">' + wrong + '</div><div class="bd-lbl">答錯題數</div></div>' +
+    '<div class="bd-item"><div class="bd-num" style="color:#993556">' + score + '</div><div class="bd-lbl">總分</div></div>';
+  let icon, title, desc;
+  if (score >= 130) {
+    icon = '👑'; title = '五月花皇后';
+    desc = '姊妹魂100%燃燒！你把每一句對話都刻在心裡了，這份愛無可取代，五月花永恆！🌸';
+  } else if (score >= 100) {
+    icon = '🌸'; title = '五月花真愛粉';
+    desc = '你愛姊妹是真心的，但還有一些細節藏在記憶深處沒被翻出來。繼續用心，皇后之路不遠！';
+  } else if (score >= 70) {
+    icon = '🐢'; title = '五月花普通友人';
+    desc = '蠻有緣的，但感情還在試用期。建議多回味一下聊天記錄，下次能晉升真愛粉！';
+  } else {
+    icon = '💀'; title = '五月花背叛者';
+    desc = '你確定你是這個群組的人嗎？！姊妹們要開始懷疑你了！趕快複習聊天記錄，否則要被踢出群了！';
+  }
+  document.getElementById('rank-icon').textContent = icon;
+  document.getElementById('rank-title').textContent = title;
+  document.getElementById('rank-desc').textContent = desc;
+}
+
+function restart() {
+  currentQ = 0; score = 0; correct = 0; wrong = 0;
+  showScreen('screen-select');
+}
+</script>
+</body>
+</html>
